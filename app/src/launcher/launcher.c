@@ -131,6 +131,13 @@ static int zmk_usb_hid_via_init(const struct device *_arg) {
     usb_hid_register_device(hid_via_dev, zmk_hid_via_report_desc, sizeof(zmk_hid_via_report_desc),
                             &ops);
     usb_hid_init(hid_via_dev);
+    {
+        /* raw/VIA interface is not a boot device (see usb_hid.c) */
+        const struct usb_cfg_data *cfg = hid_via_dev->config;
+        struct usb_if_descriptor *if_desc = cfg->interface_descriptor;
+        if_desc->bInterfaceSubClass = 0;
+        if_desc->bInterfaceProtocol = 0;
+    }
     via_init();
     return 0;
 }

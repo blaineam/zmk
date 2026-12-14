@@ -620,3 +620,16 @@ osource "$(ZMK_CONFIG)/boards/shields/*/Kconfig.shield"
 
 source "Kconfig.zephyr"
 
+# Keychron B Pro shield options. The nested shield Kconfig.shield files are not
+# picked up by the shields/*/Kconfig.shield glob, so replicate the B6 US (n)
+# block from boards/shields/keychron/b6n/us/Kconfig.shield here.
+config ADAPATIVE_NKRO
+    bool
+
+config EN_FIX_CAPS_ALT_DEL
+    bool
+
+config SHIELD_KEYCHRON_B6_US_N
+    def_bool $(shields_list_contains,keychron_b6_usn)
+    select ADAPATIVE_NKRO
+    select EN_FIX_CAPS_ALT_DEL
